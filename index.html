@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShieldVoice AI — Spam, Image & Video Scam Detection</title>
+<link rel="stylesheet" href="./style.css"></head><body>
+<header><h1>Shield<b>Voice</b> AI</h1><nav id="nav"></nav></header>
+<main>
+
+<section id="home">
+<h2>Check messages, calls, links, images and videos before you trust them</h2>
+<p class="mu">When something looks dangerous, ShieldVoice AI also speaks a warning aloud. Everything runs in your browser. Nothing is uploaded unless you turn on an external AI endpoint in Voice &amp; AI Settings.</p>
+<div id="stats" class="grid"></div>
+<div class="card"><h3>Scan something now</h3>
+<button class="btn" data-go="image">Scan an image</button><button class="btn" data-go="video">Scan a video</button><button class="btn g" data-go="message">Check a message</button><button class="btn g" data-go="link">Check a link</button></div>
+<div class="card"><h3>Recent checks</h3><table id="recent"></table></div>
+</section>
+
+<section id="message"><h2>Fake message detection</h2><p class="mu">Paste an SMS or WhatsApp message to look for OTP traps, fake prizes and pressure tactics.</p>
+<div class="card"><textarea id="msgIn" placeholder="Paste message text here"></textarea>
+<button class="btn" id="msgGo">Analyze message</button><button class="btn g" data-s="msgIn|URGENT: your bank account is blocked. Share the OTP within 2 hours and update KYC at http://sbi-verify.xyz">Dangerous sample</button><button class="btn g" data-s="msgIn|Hi, are we still meeting for lunch at 1 pm tomorrow?">Safe sample</button>
+<div id="msgOut"></div></div></section>
+
+<section id="call"><h2>Spam call check</h2><p class="mu">Prototype: checks the number's pattern only. It does not look up real caller databases.</p>
+<div class="card"><input type="text" id="numIn" placeholder="+1 800 555 0199"><button class="btn" id="numGo">Check number</button><button class="btn g" data-s="numIn|+1-800-555-0199">Sample number</button><div id="numOut"></div></div></section>
+
+<section id="link"><h2>Suspicious link detection</h2><p class="mu">Checks the link's structure for HTTPS, lookalike spellings, odd domains and hidden destinations.</p>
+<div class="card"><input type="text" id="urlIn" placeholder="https://example.com"><button class="btn" id="urlGo">Check link</button><button class="btn g" data-s="urlIn|http://paypa1-secure-login.xyz/verify?id=1">Dangerous sample</button><button class="btn g" data-s="urlIn|https://www.wikipedia.org">Safe sample</button><div id="urlOut"></div></div></section>
+
+<section id="image"><h2>Image detection</h2><p class="mu">Reads text in screenshots, decodes QR codes, checks metadata for editing or AI-generation marks, and looks for uneven compression that can show edits.</p>
+<div class="card"><textarea class="cap" id="imgCap" placeholder="Optional: paste the message or caption that came with this image"></textarea><div class="drop" id="imgDrop" tabindex="0">Drop an image here or click to choose one (JPG, PNG, WebP)</div><input type="file" id="imgIn" accept="image/*" hidden><div id="imgOut"></div></div></section>
+
+<section id="video"><h2>Video detection</h2><p class="mu">Samples frames across the video, reads on-screen text, decodes QR codes, checks scene cuts and metadata. For deepfake detection, connect an AI endpoint in settings.</p>
+<div class="card"><textarea class="cap" id="vidCap" placeholder="Optional: paste the message or caption that came with this video"></textarea><div class="drop" id="vidDrop" tabindex="0">Drop a video here or click to choose one (MP4, WebM, MOV)</div><input type="file" id="vidIn" accept="video/*" hidden><div id="vidOut"></div></div></section>
+
+<section id="hist"><h2>Detection history</h2><p class="mu">Saved in this browser only.</p>
+<div class="card"><select id="hf"><option value="">All types</option><option>message</option><option>call</option><option>link</option><option>image</option><option>video</option></select>
+<table id="hrows"></table><button class="btn g" id="hClear">Clear history</button></div></section>
+
+<section id="set"><h2>Voice &amp; AI settings</h2>
+<div class="card"><label class="r"><input type="checkbox" id="vOn"> Speak a warning when something dangerous is found</label>
+<p>Speed <input type="range" id="vRate" min=".6" max="1.6" step=".1"></p>
+<button class="btn g" data-say="message">Test message alert</button><button class="btn g" data-say="call">Test call alert</button><button class="btn g" data-say="link">Test link alert</button><button class="btn g" data-say="image">Test image alert</button><button class="btn g" data-say="video">Test video alert</button></div>
+<div class="card"><h3>Optional AI vision endpoint</h3><p class="mu">Any OpenAI-compatible chat endpoint that accepts images. Used for deepfake and manipulation checks on images and video frames. Frames are sent to that service. The key stays in this browser.</p>
+Endpoint URL<input type="text" id="aUrl" placeholder="https://api.openai.com/v1/chat/completions">Model<input type="text" id="aModel">API key<input type="password" id="aKey">
+<button class="btn" id="aSave">Save</button></div></section>
+</main>
+<footer>ShieldVoice AI — runs in your browser. Detection results are signals, not proof.</footer>
+<script src="./nb.js"></script>
+<script src="./app.js"></script></body></html>
